@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>CUBE卡2027上半年權益：這家店該切哪個方案？｜數位時代</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#FF6B1A;--paper:#FAF7F1;--paper2:#F5F3EF;--ink:#1A1A1A;--oat:#ECE8DF;--muted:#5C6470;--line:#D4D0C8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;text-wrap:pretty}
+button,input{font:inherit;color:var(--ink)}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+#canvas{container-type:inline-size;max-width:880px;margin:0 auto;transition:max-width .25s ease}
+main{padding:32px}
+header{border-top:5px solid var(--orange);padding-top:20px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+h1{font-size:30px;line-height:1.4;letter-spacing:.02em;margin:8px 0 10px;text-wrap:balance}
+.deck{margin:0;color:var(--muted);font-size:16px;text-wrap:balance}
+.num{font-family:Inter,"Noto Sans TC",sans-serif;font-feature-settings:"tnum" 1}
+.search{margin:24px 0 0;padding:20px 24px;background:var(--oat);border-radius:8px}
+.search label{display:block;font-size:16px;font-weight:700;margin-bottom:8px}
+.search input{width:100%;min-height:48px;padding:10px 16px;background:var(--paper);border:1px solid var(--ink);border-radius:0;font-size:17px;appearance:none}
+.search input::placeholder{color:#8A93A0}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.field{position:relative}.results{position:absolute;left:0;right:0;top:100%;z-index:5;margin:0;padding:0 16px;list-style:none;background:var(--paper);border:1px solid var(--ink);border-top:0;max-height:320px;overflow:auto}
+.results:empty{display:none}
+.results li+li{border-top:1px solid var(--line)}
+.results button{display:grid;grid-template-columns:1fr auto;gap:2px 16px;width:100%;text-align:left;background:none;border:0;padding:12px 0;cursor:pointer}
+.r-name{font-weight:700;font-size:16px}
+.r-plan{grid-row:1/3;grid-column:2;align-self:center;font-weight:700;font-size:15px;white-space:nowrap;border:1px solid var(--ink);padding:4px 12px}
+.results button:hover .r-plan{background:var(--ink);color:var(--paper)}
+.r-cat{font-size:13px;color:var(--muted)}
+.empty{position:absolute;left:0;right:0;top:100%;z-index:5;font-size:15px;color:var(--muted);margin:0;padding:12px 16px;background:var(--paper);border:1px solid var(--ink);border-top:0}.empty[hidden]{display:none}
+.levels{margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.lv{padding:14px 16px 4px 0}
+.lv b{display:block;font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.lv strong{font-size:30px;line-height:1.3;font-weight:700}
+.lv span{display:block;font-size:13px;color:var(--muted);line-height:1.6}
+.lv-note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.tabs-title{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin:32px 0 10px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tabs button{min-height:44px;padding:6px 8px;background:var(--paper);border:1px solid var(--ink);border-radius:0;cursor:pointer;font-weight:700;font-size:15px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.panel{margin-top:20px}
+.p-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.p-head h2{font-size:26px;line-height:1.35;margin:0}
+.p-rate{font-size:28px;font-weight:700;color:var(--orange);white-space:nowrap}
+.p-meta{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--muted);margin:10px 0 0}
+.p-meta span{white-space:nowrap}
+.p-note{margin:14px 0 0;padding:12px 16px;background:var(--oat);border-radius:8px;font-size:15px;line-height:1.7}
+.p-note:empty{display:none}
+#p-groups{height:560px;overflow-y:auto;border-bottom:1px solid var(--ink);padding-right:8px;scrollbar-width:thin}.scroll-hint{font-size:13px;color:var(--muted);margin:8px 0 0}.scroll-hint[hidden]{display:none}.group:last-child{border-bottom:0}.group{display:grid;grid-template-columns:168px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.group h3{font-size:15px;line-height:1.6;margin:0;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{font-size:15px;line-height:1.5;padding:5px 10px;border:1px solid var(--line);background:var(--paper2)}
+.chips li.hit{border-color:var(--orange);background:#FFE7D6}
+.remind{margin:20px 0 0;font-size:14px;color:var(--ink)}
+.remind p{margin:0 0 6px}
+.foot{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:16px;color:var(--muted);font-size:12px}
+.preview-tools{display:none;max-width:880px;margin:12px auto;padding:0 24px;gap:8px;align-items:center;font-size:13px}
+.preview-tools button{padding:6px 14px;border:1px solid var(--ink);background:var(--paper);cursor:pointer;font-size:13px}
+.preview-tools button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+body.preview .preview-tools{display:flex}
+body.preview #canvas{border:1px solid var(--line);margin-bottom:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@container (max-width:640px){
+main{padding:22px 18px}
+h1{font-size:24px}
+.deck{font-size:15px}
+.search{padding:16px}
+.levels{grid-template-columns:1fr}
+.lv{display:grid;grid-template-columns:88px 64px 1fr;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lv strong{font-size:22px}
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabs button{font-size:14px}
+.p-head h2{font-size:22px}
+.p-rate{font-size:22px}
+.group{grid-template-columns:1fr;gap:8px}#p-groups{height:520px}
+.chips li{font-size:14px}
+.foot{display:block}
+.foot span{display:block}
+}
+@media (max-width:640px){body{font-size:16px}}
+</style>
+</head>
+<body>
+<nav class="preview-tools" role="toolbar" aria-label="預覽模式切換"><span>版型預覽</span><button type="button" data-width="880" aria-pressed="true">桌機</button><button type="button" data-width="390" aria-pressed="false">手機</button></nav>
+<div id="canvas">
+<main>
+<header>
+<div class="kicker">國泰世華CUBE卡｜2027上半年權益</div>
+<h1>這家店，該切哪個方案？</h1>
+<p class="deck">輸入店家名稱查方案，或點選方案看完整指定通路。</p>
+</header>
+
+<div class="search">
+<label for="q">查店家</label>
+<div class="field">
+<input id="q" type="search" placeholder="例如：全聯、7-11、Agoda、ChatGPT" autocomplete="off" aria-controls="results">
+<ul id="results" class="results" aria-live="polite"></ul>
+<p id="empty" class="empty" hidden>查不到這家店，可能屬於一般消費（0.3%），或試試其他名稱。</p>
+</div>
+<p class="hint">同一家店可能出現在不同方案，回饋率依方案而定。</p>
+</div>
+
+<div class="levels" aria-label="權益分級">
+<div class="lv"><b>LEVEL 1</b><strong class="num">2%</strong><span>持有CUBE卡</span></div>
+<div class="lv"><b>LEVEL 2</b><strong class="num">3%</strong><span>以CUBE App繳卡費或設定自動扣繳</span></div>
+<div class="lv"><b>LEVEL 3</b><strong class="num">3.3%</strong><span>國泰世華財富管理貴賓</span></div>
+</div>
+<p class="lv-note">分級回饋適用玩數位、樂饗購、趣旅行；集精選、全支付、台塑家不分等級皆為2%。非指定通路為一般消費0.3%。</p>
+
+<div class="tabs-title">各方案指定通路</div>
+<div class="tabs" role="tablist" aria-label="權益方案" id="tabs"></div>
+<section class="panel" id="panel" role="tabpanel">
+<div class="p-head"><h2 id="p-name"></h2><span class="p-rate num" id="p-rate"></span></div>
+<div class="p-meta"><span id="p-ratenote"></span><span id="p-period"></span></div>
+<p class="p-note" id="p-note"></p>
+<div id="p-groups" tabindex="0" aria-label="指定通路清單"></div>
+<p class="scroll-hint" id="hint" hidden>通路較多，可在框內上下捲動查看。</p>
+</section>
+
+<div class="remind">
+<p><strong>每天限切換一次方案</strong>，當天所有消費依切換後的方案計算回饋。</p>
+<p><strong>2027年3月1日起</strong>，每月指定消費回饋上限由「當日信用額度加計新台幣50萬元」調整為「加計新台幣20萬元」。</p>
+</div>
+
+<footer class="foot"><span>資料來源：國泰世華銀行CUBE卡權益方案頁面（查閱日期：2026年12月16日），實際適用以銀行公告為準。</span><span>資料整理／數位時代</span></footer>
+<noscript><p>請啟用JavaScript以查詢店家與切換方案。</p></noscript>
+</main>
+</div>
+<script>
+const DATA={"plans":[{"id":"digital","name":"玩數位","rate":"最高3.3%","rateNote":"Level 1：2%｜Level 2：3%｜Level 3：3.3%","period":"2027/1/1～6/30","groups":[["AI工具",["ChatGPT","Canva","Claude","Cursor","Duolingo","Gamma","Gemini","Notion","Perplexity","Speak"]],["數位／串流平台",["Apple媒體服務","Google Play","Disney+","Netflix","Spotify","YouTube Premium","HBO Max"]],["網購平台",["蝦皮購物","momo購物網","PChome 24h購物（不含儲值及電子票券）","小樹購（不含電子票券）"]],["國際電商",["Coupang酷澎（台灣）"]]],"note":""},{"id":"dining","name":"樂饗購","rate":"最高3.3%","rateNote":"Level 1：2%｜Level 2：3%｜Level 3：3.3%","period":"2027/1/1～6/30","groups":[["國內指定百貨",["遠東SOGO百貨","遠東Garden City","新光三越","遠東百貨","台北101","BELLAVITA","微風廣場","統一時代台北店（不含DREAM PLAZA）","誠品生活","ATT 4 FUN","京站","美麗華","NOKE忠泰樂生活","大葉高島屋","Mitsui Shopping Park LaLaport（南港、台中）","宏匯廣場","台茂購物中心","大江國際購物中心","Big City遠東巨城購物中心","中友百貨","廣三SOGO","南紡購物中心","耐斯廣場","夢時代","漢神百貨","漢神巨蛋","新月廣場","CITYLINK","秀泰生活","環球購物中心","太平洋百貨","華泰名品城","SKM Park","MITSUI OUTLET PARK（林口、台中港、台南）"]],["國內外送平台",["Uber Eats","foodpanda"]],["國內餐飲",["國內餐飲（不含餐券）","麥當勞"]],["國內藥妝",["康是美","屈臣氏"]]],"note":"百貨回饋以刷卡簽單上的特店名稱認定，不含店中櫃（如UNIQLO、ZARA、APPLE STORE）。"},{"id":"travel","name":"趣旅行","rate":"最高3.3%","rateNote":"Level 1：2%｜Level 2：3%｜Level 3：3.3%","period":"2027/1/1～6/30","groups":[["指定海外消費",["海外實體消費（含國外餐飲、國外飯店到店付款等）"]],["日本指定遊樂園",["東京迪士尼樂園","東京華納兄弟哈利波特影城","大阪環球影城（USJ）"]],["指定國內外交通",["Apple錢包指定交通卡（SUICA、PASMO、ICOCA）","Uber","Grab","台灣高鐵","yoxi","台灣大車隊"]],["指定航空公司",["中華航空","長榮航空","星宇航空","台灣虎航","國泰航空","樂桃航空","阿聯酋航空","酷航","捷星航空","日本航空","ANA全日空","亞洲航空","聯合航空","新加坡航空","越捷航空","大韓航空","達美航空","土耳其航空","卡達航空","法國航空"]],["指定國內飯店住宿",["國泰飯店觀光事業","台灣萬豪國際集團酒店","晶華國際酒店集團","台灣洲際酒店集團","寒舍集團","雲朗觀光","煙波國際觀光集團","台灣長榮酒店","老爺酒店集團","虹夕諾雅 谷關"]],["指定海外飯店住宿",["星野集團","全球迪士尼飯店","東橫INN"]],["指定旅遊／訂房平台",["KKday","Klook","Agoda","Trip.com","ezTravel易遊網"]],["指定旅行社",["雄獅旅遊","可樂旅遊","東南旅遊","五福旅遊","山富旅遊","鳳凰旅行社","Ezfly易飛網","永利旅行社","三賀旅行社"]]],"note":"航空公司限官網、App或臨櫃購票；飯店限官網或臨櫃訂房，不含旅行社與訂房平台代訂。"},{"id":"select","name":"集精選","rate":"2%","rateNote":"不分等級","period":"2027/1/1～6/30","groups":[["充電站",["U-POWER","EVOASIS","EVALUE","iCharging"]],["停車費",["車麻吉（不含加油、充電）","uTagGo（不含月租停車）"]],["生活超市",["LOPIA台灣"]],["指定加油",["台灣中油直營站"]],["指定超商",["全家便利商店實體門市"]]],"note":"全聯與7-ELEVEN自2027年起不再適用集精選。"},{"id":"pxpay","name":"全支付","rate":"2%","rateNote":"不分等級","period":"2027/1/1～6/30","groups":[["量販超市",["全聯福利中心（全支付、PX Pay）","大全聯（限全支付）"]],["全支付國內通路",["全支付國內合作通路"]]],"note":"須以全支付或PX Pay綁定CUBE卡付款，直接刷實體卡不適用。"},{"id":"fpg","name":"台塑家","rate":"2%","rateNote":"不分等級","period":"2027/1/1～6/30","groups":[["加油站",["台塑石油加油站","台亞加油站","福懋加油站","統一速邁樂（限本島）加油站"]],["健康生活",["台塑生醫實體門市","長庚生技實體門市","台塑蔬菜實體門市","台塑購物網"]],["指定超商",["7-ELEVEN實體門市","全家便利商店實體門市","萊爾富實體門市"]]],"note":"加油限實體卡或Apple Pay、Samsung Pay、Google Pay、台塑石油Pay、Garmin Pay，不含電子支付掃碼付款。"},{"id":"fixed","name":"固定回饋","rate":"1.2%／2.5%","rateNote":"一般消費1.2%、指定海外消費2.5%","period":"2027/1/1～6/30","groups":[["一般消費 1.2%",["一般消費（不含保費）"]],["指定海外消費 2.5%",["海外實體消費（含國外餐飲、飯店到店付款等）"]]],"note":"方案切換規則另依官網固定回饋注意事項。"},{"id":"bday","name":"慶生月","rate":"最高10%","rateNote":"限1～3月壽星","period":"2027/1/1～3/31","groups":[["口碑名店 10%",["牛花燒肉","茶六燒肉堂","老井極上燒肉","屋馬燒肉","鼎王麻辣鍋","無老鍋","老四川巴蜀麻辣燙","蔣老爹愛吃鍋","蔣老爹涮涮鍋","詹記麻辣火鍋"]],["主廚料理 10%",["玖尹新派粵式料理","君尹Brisé法式料理","海上花膠雞湯．海鮮火鍋","NO CODE Taipei","立秋Li Chiu","如嬌花膠雞．鍋物","如嫣私廚．職人料理","如嫦卜卜蜆．港式雞煲"]],["特色經典好店 10%",["三元花園韓式餐廳","新東南海鮮餐廳","龍都酒樓","吉品海鮮","老新台菜","厝秘","易鼎活蝦","輕井澤鍋物","湯棧"]],["人氣餐廳及甜點 10%",["台灣壽司郎（不適用店中櫃）","UNCLE SHAWN燒肉餐酒館","Pastaio","Pastaio noodle cafe","青沐","吃肉肉CHIH ROU ROU燒肉專門店","小方舟串燒酒場","毛丼丼飯專門店","毛房蔥柚鍋．冷藏肉專門","毛蔬亞洲蔬食","艾波索幸福甜點（門市、官網）"]],["日本樂園、遊戲 10%",["東京迪士尼樂園（實體消費）","大阪環球影城（USJ）（實體消費）","PlayStation","Nintendo","巴哈姆特動畫瘋"]],["KTV 10%",["錢櫃KTV","好樂迪KTV","星聚點KTV","享溫馨KTV"]],["都會享樂 5%",["FunNow"]],["旅遊平台 3.5%",["Klook"]],["百貨與外送 3.5%",["新光三越（不含SKM Park Outlets高雄草衙）","Uber Eats"]]],"note":"餐廳不適用設在百貨、飯店及商場內的門市，也不適用透過inline付款。"},{"id":"kids","name":"童樂匯","rate":"最高10%","rateNote":"須先解鎖","period":"2027/1/1～6/30","groups":[["指定私校學費 1%",["台北美國學校","台北歐洲學校","康橋國際學校","臺北市私立復興實驗學校","臺北市私立薇閣學校","臺北市私立再興學校","高雄美國學校","馬禮遜美國學校","台北市私立道明外僑學校","新竹康乃薾美國學校","台北私立立人國際國小","台中華盛頓教育機構","台北奎山學校"]],["保費 1%",["國內各大壽險公司保費","國內各大產險公司保費"]],["愛心捐款 1%",["伊甸基金會","紅鼻子醫生","家扶基金會","喜憨兒基金會","國泰世華銀行基金會"]],["親子友善餐廳 5%",["台灣壽司郎","錢都日式涮涮鍋","薩莉亞","涮乃葉","YAYOI彌生軒","大戶屋","小小樹食","TAMED FOX"]],["親子育樂 5%",["Klook","東京迪士尼樂園","大阪環球影城（USJ）","Xpark","巧虎夢想樂園","麗寶樂園","六福村主題樂園","九族文化村","小叮噹科學園區主題樂園","劍湖山世界主題樂園","義大遊樂世界","樂幼屋","小人國主題樂園","遠雄海洋公園","國立臺灣科學教育館"]],["親子飯店 5%",["大溪笠復威斯汀度假酒店","蘭城晶英酒店","礁溪寒沐酒店","和逸飯店（台南西門館、桃園館）","麗寶福容大飯店","義大皇家酒店","墾丁凱撒大飯店","花蓮遠雄悅來大飯店","瑞穗天合國際觀光酒店","六福莊","桃園名人堂花園大飯店","晶泉丰旅（北投、礁溪）","日月潭力麗溫德姆溫泉酒店","高雄承億酒店"]],["育兒選物 5%",["卡多摩嬰童館","媽咪愛","樂兒屋","寶齡婦幼館／步步樂BuBuLuv","安琪兒婦嬰百貨","宜兒樂","麗兒采家","Taobaby濤寶日記","俏媽咪","媽媽好","Noodle & Boo台灣官方網站","MARURU","Konny台灣官方網站","博客來電商平台"]],["五感體驗課 10%",["Yamaha音樂教室","iSKI滑雪俱樂部","汐游寶寶／風城游汐谷","51Talk"]]],"note":"本人與未成年子女須持有國泰世華帳戶，並持有CUBE卡正卡，每月20日前符合條件，次月起可切換。"}],"alias":{"7-11":"7-ELEVEN","711":"7-ELEVEN","小七":"7-ELEVEN","seven":"7-ELEVEN","全聯":"全聯福利中心","pxmart":"全聯福利中心","高鐵":"台灣高鐵","中油":"台灣中油","酷澎":"Coupang","coupang":"Coupang","華航":"中華航空","長榮":"長榮航空","虎航":"台灣虎航","星宇":"星宇航空","迪士尼":"迪士尼","環球影城":"環球影城","usj":"USJ","sogo":"SOGO","101":"台北101","麥當當":"麥當勞","壽司郎":"壽司郎","youtube":"YouTube","hbo":"HBO Max","max":"HBO Max","gpt":"ChatGPT","熊貓":"foodpanda","優步":"Uber"}};
+const $=s=>document.querySelector(s);
+const norm=s=>s.toLowerCase().replace(/[\s\-\uFF0D‧．・（）()、／/]/g,"");
+let current=DATA.plans[0].id,hitName="";
+const tabs=$("#tabs");
+DATA.plans.forEach(p=>{const b=document.createElement("button");b.type="button";b.role="tab";b.textContent=p.name;b.dataset.id=p.id;b.setAttribute("aria-selected","false");b.addEventListener("click",()=>{hitName="";show(p.id)});tabs.appendChild(b)});
+function show(id){current=id;const p=DATA.plans.find(x=>x.id===id);
+tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===id?"true":"false"));
+$("#p-name").textContent=p.name;$("#p-rate").textContent=p.rate;$("#p-ratenote").textContent=p.rateNote;$("#p-period").textContent="適用期間："+p.period;$("#p-note").textContent=p.note;
+const g=$("#p-groups");g.innerHTML="";
+p.groups.forEach(([cat,list])=>{const d=document.createElement("div");d.className="group";const h=document.createElement("h3");h.textContent=cat;const ul=document.createElement("ul");ul.className="chips";
+list.forEach(m=>{const li=document.createElement("li");li.textContent=m;if(hitName&&m===hitName)li.className="hit";ul.appendChild(li)});d.append(h,ul);g.appendChild(d)});g.scrollTop=0;const hl=g.querySelector(".hit");if(hl)g.scrollTop=hl.offsetTop-g.offsetTop-40;$("#hint").hidden=g.scrollHeight<=g.clientHeight+2}
+const index=[];DATA.plans.forEach(p=>p.groups.forEach(([cat,list])=>list.forEach(m=>index.push({m,cat,p,key:norm(m)}))));
+function search(){const raw=$("#q").value.trim();const out=$("#results");out.innerHTML="";$("#empty").hidden=true;if(!raw)return;
+let q=norm(raw);const a=DATA.alias[raw.toLowerCase()]||DATA.alias[q];const keys=[q];if(a)keys.push(norm(a));
+const hits=index.filter(x=>keys.some(k=>x.key.includes(k))).slice(0,20);
+if(!hits.length){$("#empty").hidden=false;return}
+hits.forEach(x=>{const li=document.createElement("li");const b=document.createElement("button");b.type="button";
+b.innerHTML='<span class="r-name"></span><span class="r-plan"></span><span class="r-cat"></span>';
+b.querySelector(".r-name").textContent=x.m;b.querySelector(".r-plan").textContent=x.p.name+"｜"+x.p.rate;b.querySelector(".r-cat").textContent=x.cat;
+b.addEventListener("click",()=>{hitName=x.m;show(x.p.id);out.innerHTML="";$("#panel").scrollIntoView({behavior:"smooth",block:"start"})});li.appendChild(b);out.appendChild(li)})}
+$("#q").addEventListener("input",search);
+show(current);
+(function(){if(!new URLSearchParams(location.search).has("preview"))return;document.body.classList.add("preview");const c=$("#canvas");
+document.querySelectorAll(".preview-tools button").forEach(b=>b.addEventListener("click",()=>{c.style.maxWidth=b.dataset.width+"px";document.querySelectorAll(".preview-tools button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"))}))})();
+</script>
+</body>
+</html>
